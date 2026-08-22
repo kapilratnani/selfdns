@@ -1,0 +1,95 @@
+version: "2"
+
+run:
+  timeout: 5m
+  issues-exit-code: 1
+  tests: true
+
+linters:
+  enable:
+    - govet
+    - staticcheck
+    - errcheck
+    - gosec
+    - ineffassign
+    - misspell
+    - prealloc
+    - unused
+    - revive
+    - gocritic
+    - nolintlint
+    - perfsprint
+    - wrapcheck
+
+formatters:
+  enable:
+    - gofumpt
+
+linters-settings:
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - experimental
+      - opinionated
+      - performance
+      - style
+    disabled-checks:
+      - dupImport
+      - ifElseChain
+      - octalLiteral
+      - whyNoLint
+      - wrapperFunc
+  revive:
+    rules:
+      - name: exported
+      - name: unused-parameter
+      - name: unreachable-code
+      - name: redefines-builtin-id
+      - name: indent-error-flow
+      - name: error-return
+      - name: error-strings
+      - name: error-naming
+      - name: unexported-return
+      - name: confusing-naming
+      - name: get-return
+      - name: range-val-in-closure
+      - name: context-as-argument
+      - name: context-keys-type
+      - name: dot-imports
+      - name: errorf
+      - name: increment-decrement
+      - name: var-naming
+      - name: var-declaration
+      - name: package-comments
+      - name: comment-spacing
+      - name: bare-return
+      - name: constant-logical-expr
+      - name: empty-block
+      - name: superfluous-else
+      - name: string-of-int
+      - name: early-return
+      - name: unused-receiver
+      - name: cyclomatic
+      - name: argument-limit
+      - name: file-header
+      - name: import-shadowing
+      - name: time-naming
+      - name: unhandled-error
+      - name: waitgroup-by-value
+  staticcheck:
+    checks: ["all", "-ST1000", "-ST1003"]
+  wrapcheck:
+    ignoreSigs:
+      - .Errorf\(
+
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - gosec
+        - wrapcheck
+        - errcheck
+    - path: integration_test\.go
+      linters:
+        - gosec
+        - wrapcheck

@@ -14,7 +14,7 @@ This glossary defines the canonical terms for the selfdns project. All code, doc
   "version": 1,
   "ip": "203.0.113.42",
   "hostname": "home.selfdns",
-  "updated_at": "2026-07-05T12:00:00Z"
+  "updatedAt": "2026-07-05T12:00:00Z"
 }
 ```
 
@@ -23,9 +23,11 @@ This glossary defines the canonical terms for the selfdns project. All code, doc
 **Store** — The Go interface defining storage operations:
 ```go
 type Store interface {
-    Read(ctx context.Context) (*Entry, error)
+    ReadAll(ctx context.Context) ([]*Entry, error)
+    FindByHostname(ctx context.Context, hostname string) (*Entry, error)
     Write(ctx context.Context, e *Entry) error
     Name() string
+    Close() error
 }
 ```
 

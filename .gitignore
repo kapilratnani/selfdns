@@ -1,0 +1,26 @@
+# Binaries
+bin/
+selfdns
+selfdns-*
+*.exe
+
+# Build artifacts
+*.test
+*.out
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Internal implementation docs
+docs/impl/
+
+# Test files
+*.test.json
+test.json
